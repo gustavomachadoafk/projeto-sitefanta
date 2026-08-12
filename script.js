@@ -1,0 +1,160 @@
+// criacao de uma timeline do GSAP com animacoes sincronizadas com o scroll
+
+
+var tl = gsap.timeline({
+    scrollTrigger:{
+        trigger: '.twopage',
+        start: '0% 95%',
+        end: '70% 50%',
+        scrub: true,
+        markers: true, //depuracao
+
+    },
+});
+
+tl.to(
+    '#fanta',
+    {
+        top: '120%', //move o elemento com id fanta para 120% do topo
+        left: '0%' ,//move o elemento para a posicao 0 da esquerda
+    },
+    'orange'
+   );   //nomeando este trecho de animacao como orange para sincronizacao)
+
+   tl.to (
+    '#laranja-cortada',
+    {
+        top: '160%', //move o elemento com id orange-cut para 160% do topo
+        left: '23%', //move o elemento para 23% da esquerda
+    },
+    'orange'
+   ); // sincronizado com a animacao nomeada orange
+
+
+   tl.to (
+    '#laranja',
+    {
+        width: '15%', //reduz a largura do elemento com id orange para 15%
+        top: '160%', //move o elemento c para 160% do topo
+        right: '10%', //move o elemento para 10% da esquerda
+    },
+    'orange'
+   ); // sincronizado com a animacao nomeada orange
+
+
+    tl.to (
+    '#folha',
+    {
+        top: '110%', //move o elemento com o id leaf para 110% do topo
+        rotate: '530deg', //rotaciona o elemento em 130 graus
+        left: '70%', //move o elemento para 70% da esquerda
+    },
+    'orange'
+   ); // sincronizado com a animacao nomeada orange
+
+
+
+   tl.to (
+    '#folha2',
+    {
+        top: '110%', //move o elemento com o id leaf para 110% do topo
+        rotate: '530deg', //rotaciona o elemento em 130 graus
+        left: '0%', //move o elemento para 0% da esquerda
+    },
+    'orange'
+   ); // sincronizado com a animacao nomeada orange
+
+
+
+   //criando outra timeline
+
+
+   var tl2 = gsap.timeline({
+    scrollTrigger:{
+        trigger: '.pagtres',
+        start: '0% 95%',
+        end: '20% 50%', //fim da animacao topo da tela atinge 50% da altura quando estiver 20% da secao 3 pag 3
+        scrub: true,
+        markers: true, //depuracao
+
+    },
+});
+
+//definindo a animacao dos elementos a timeline tl2
+
+tl2.from (
+    '.lemon1',
+    {
+        rotate: '-90deg', // inicia o elemento com classe lemon1 rotacionando 
+        left: '-100%', //inicia o elemento fora da tela, a esquerda -100%
+        top: '110%', //inicia o elemento ligeiramente abaixo da tela 110$
+    },
+    'ca'
+
+); // nomeando estre trecho de animacao como ca para sincronizacao
+
+tl2.from (
+    '#cocacola',
+    {
+        rotate: '-90deg', // inicia o elemento com classe lemon1 rotacionando 
+        left: '-100%', //inicia o elemento fora da tela, a esquerda -100%
+        top: '110%', //inicia o elemento ligeiramente abaixo da tela 110$
+    },
+    'ca'
+
+); // sincronizando com a animacao nomeada ca
+
+
+tl2.from (
+    '.lemon2',
+    {
+        rotate: '90deg', // inicia o elemento com classe lemon2 rotacionando 
+        left: '100%', //inicia o elemento fora da tela, a direita 100%
+        top: '110%', //inicia o elemento ligeiramente abaixo da tela 110$
+    },
+    'ca'
+
+); // sincronizando com a animacao nomeada ca
+
+
+tl2.from (
+    '#pepsi',
+    {
+        rotate: '90deg', // inicia o elemento com classe lemon2 rotacionando 
+        left: '100%', //inicia o elemento fora da tela, a direita 100%
+        top: '110%', //inicia o elemento ligeiramente abaixo da tela 110$
+    },
+    'ca'
+
+); // sincronizando com a animacao nomeada ca
+
+
+tl2.to (
+    '#laranja-cortada',
+    {
+        width: '18%', //aumenta a largura do elemento com id laranja-cortada
+        left: '42%', //move o elemento para 42% da esquerda
+        top: '204%', //move o elemento para 204% do topo
+    },
+    'ca'
+   ); // sincronizado com a animacao nomeada ca
+
+
+   tl2.to (
+    '#fanta',
+    {
+        width: '35%', //aumenta a largura do elemento com id laranja-cortada
+        left: '33%', //move o elemento para 42% da esquerda
+        top: '210%', //move o elemento para 204% do topo
+    },
+    'ca'
+   ); // sincronizado com a animacao nomeada ca
+
+
+
+
+
+
+
+
+
